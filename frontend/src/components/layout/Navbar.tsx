@@ -36,7 +36,7 @@ const Navbar = () => {
       }`}
     >
       <div
-        className="flex items-center justify-between px-6 py-3 rounded-full border border-border backdrop-blur-md bg-[#FFFAF3] shadow-md shadow-[#1c1c1c]/5"
+        className="flex items-center justify-between px-6 py-3 rounded-full border border-white/50 bg-[#A1A1AA]/10 backdrop-blur-xl shadow-md shadow-[#1c1c1c]/5"
       >
         {/* Left - Logo (Desktop) / Menu + Logo (Mobile) */}
         <div className="flex items-center gap-4">
@@ -107,7 +107,7 @@ const Navbar = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 100 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="md:hidden absolute top-full mt-2 right-4 w-64 rounded-2xl border border-border bg-[#FFFAF3] backdrop-blur-md overflow-hidden"
+            className="md:hidden absolute top-full mt-2 right-4 w-64 rounded-2xl border border-white/50 bg-[#A1A1AA]/15 backdrop-blur-sm overflow-hidden"
           >
             <div className="p-4 flex flex-col gap-2">
               {navLinks.map((link, index) => (
