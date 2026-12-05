@@ -8,7 +8,7 @@ import video8 from "../../assets/image/video8.mp4";
 import video5 from "../../assets/image/video5.mp4";
 import video6 from "../../assets/image/video6.mp4";
 import video7 from "../../assets/image/video7.mp4";
-import video9 from "../../assets/image/video9.mp4";
+import video9 from "../../assets/image/video9.MP4";
 import video11 from "../../assets/image/video11.mp4";
 import video12 from "../../assets/image/video12.mp4";
 import video13 from "../../assets/image/video13.mp4";
