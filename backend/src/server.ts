@@ -8,7 +8,10 @@ import { z } from "zod";
 
 const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
-  FRONTEND_ORIGIN: z.string().url().default("http://localhost:5173"),
+  FRONTEND_ORIGIN: z.string()
+    .default("http://localhost:5173")
+    .transform((origins) => origins.split(",").map((origin) => origin.trim()))
+    .pipe(z.array(z.string().url()).min(1)),
   RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.string().min(1),
   EMAIL_TO: z.string().email(),
