@@ -36,14 +36,14 @@ const Navbar = () => {
       }`}
     >
       <div
-        className="flex items-center justify-between px-6 py-3 rounded-full border border-white/20 backdrop-blur-md bg-burgundy"
+        className="flex items-center justify-between px-6 py-3 rounded-full border border-border backdrop-blur-md bg-[#FFFAF3] shadow-md shadow-[#1c1c1c]/5"
       >
         {/* Left - Logo (Desktop) / Menu + Logo (Mobile) */}
         <div className="flex items-center gap-4">
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-white p-1"
+            className="md:hidden text-[#1c1c1c] p-1"
             aria-label="Toggle menu"
           >
             <motion.div
@@ -56,21 +56,21 @@ const Navbar = () => {
           </button>
 
           {/* Logo */}
-          <Link to="/" className="font-serif text-xl font-semibold tracking-wide text-white">
+          <Link to="/" className="font-serif text-xl font-semibold tracking-wide text-[#1c1c1c]">
             Finafusion
           </Link>
         </div>
 
         {/* Center - Nav Links (Desktop) */}
-        <div className="hidden md:flex items-center gap-1 px-4 py-2 rounded-full border border-white/20">
+        <div className="hidden md:flex items-center gap-1 px-4 py-2 rounded-full">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
               className={`px-4 py-2 text-[13px] rounded-full transition-all duration-300 ${
                 location.pathname === link.path
-                  ? "bg-white/20 text-white"
-                  : "text-white hover:bg-white/15"
+                  ? "bg-primary text-[#1c1c1c]"
+                  : "text-[#1c1c1c] hover:bg-muted"
               }`}
             >
               {link.name}
@@ -82,16 +82,16 @@ const Navbar = () => {
         <div className="flex items-center gap-3">
           <a
             href="tel:08061791997"
-            className="text-white hover:text-white/80 transition-colors p-2"
+            className="text-[#1c1c1c] hover:opacity-80 transition-opacity p-2"
             aria-label="Call us"
           >
             <Phone size={20} />
           </a>
           <a
-            href="https://instagram.com/finafusion"
+            href="https://instagram.com/artistry_byfina"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:text-white/80 transition-colors p-2"
+            className="text-[#1c1c1c] hover:opacity-80 transition-opacity p-2"
             aria-label="Instagram"
           >
             <Instagram size={20} />
@@ -121,8 +121,8 @@ const Navbar = () => {
                     to={link.path}
                     className={`block px-4 py-3 text-[15px] rounded-lg transition-all duration-300 ${
                       location.pathname === link.path
-                        ? "bg-white/20 text-white"
-                        : "text-white hover:bg-white/15"
+                        ? "bg-primary text-[#1c1c1c]"
+                        : "text-[#1c1c1c] hover:bg-muted"
                     }`}
                   >
                     {link.name}

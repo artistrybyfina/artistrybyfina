@@ -4,7 +4,7 @@ import heroimg from "../../assets/image/hero-makeup1.jpg"
 
 const HeroSection = () => {
   return (
-    <section className="min-h-[60vh] relative mt-8">
+    <section className="min-h-[60vh] relative mt-6">
       <div className="absolute inset-0">
         <motion.div
           initial={{ opacity: 0, scale: 1.1 }}
@@ -14,8 +14,8 @@ const HeroSection = () => {
         >
           <img
             src={heroimg}
-            alt="Finafusion Makeup Art"
-            fetchpriority="high"
+            alt="Artistrybyfina Makeup Art"
+            fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover"
           />
@@ -39,7 +39,7 @@ const HeroSection = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.2 }}
             >
-              {"Finafusion".split("").map((char, index) => (
+              {"Artistrybyfina".split("").map((char, index) => (
                 <motion.span
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
@@ -66,7 +66,7 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 1 }}
               className="text-white/90 md:text-[18px] text-[16px] leading-relaxed md:max-w-[600px] drop-shadow-md"
             >
-              Transform your look for weddings, events, and special moments. Experience the Finafusion touch — where every face tells a beautiful story.
+              Transform your look for weddings, events, and special moments. Experience the Artistrybyfina touch — where every face tells a beautiful story.
             </motion.p>
           </motion.div>
         </div>

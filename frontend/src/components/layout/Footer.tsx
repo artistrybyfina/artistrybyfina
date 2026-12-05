@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
           <div className="text-xl font-semibold text-foreground">
-            Finafusion
+            ArtistryByFina
           </div>
 
           {/* Social Icons */}
@@ -33,7 +33,7 @@ const Footer = () => {
               <SiWhatsapp size={20} />
             </a>
             <a
-              href="https://instagram.com/finafusion"
+              href="https://instagram.com/artistry_byfina"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors"
@@ -42,7 +42,7 @@ const Footer = () => {
               <Instagram size={20} />
             </a>
             <a
-              href="https://tiktok.com/@finafusion"
+              href="https://tiktok.com/@artistrybyfina"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors"
@@ -61,7 +61,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <div className="text-muted-foreground text-[15px]">
-            © {new Date().getFullYear()} Finafusion. All rights reserved.
+            © {new Date().getFullYear()} ArtistryByFina. All rights reserved.
           </div>
         </div>
       </div>
