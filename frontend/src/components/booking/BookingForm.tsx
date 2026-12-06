@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/popover";
 import { format } from "date-fns";
 import { CalendarIcon, ChevronDown, ChevronUp, Check, Loader2 } from "lucide-react";
+import { API_URL, warmUpApi } from "@/lib/api";
 
 const serviceTypes = [
   "Bridal Makeup",
@@ -70,6 +71,19 @@ const BookingForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    let isMounted = true;
+    warmUpApi().catch((warmUpError: unknown) => {
+      if (isMounted) {
+        console.warn("Booking API warm-up failed:", warmUpError);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!acceptedPolicy) {
@@ -86,8 +100,6 @@ const BookingForm = () => {
     setError("");
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      
       const submitData = {
         ...formData,
         date: formData.date?.toISOString(),

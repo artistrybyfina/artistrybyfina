@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ChevronDown, ChevronUp, Check, Loader2 } from "lucide-react";
+import { API_URL, warmUpApi } from "@/lib/api";
 
 const trainingPrograms = [
   "Foundation & Skin Prep",
@@ -56,6 +57,19 @@ const TrainingForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    let isMounted = true;
+    warmUpApi().catch((warmUpError: unknown) => {
+      if (isMounted) {
+        console.warn("Training API warm-up failed:", warmUpError);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!acceptedPolicy) {
@@ -72,8 +86,6 @@ const TrainingForm = () => {
     setError("");
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      
       const response = await fetch(`${API_URL}/api/training`, {
         method: 'POST',
         headers: {
